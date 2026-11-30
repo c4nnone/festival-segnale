@@ -39,29 +39,39 @@
   </main>
 
   <footer class="site-footer"><div class="container"><p>Segnale · Progetto didattico · Festival immaginario</p></div></footer>
-  <script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script>
   const contenitore = document.getElementById("event-grid");
   const messaggio = document.getElementById("messaggio-eventi");
 
+  const indirizzoEventi = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSXo9jxVKDPpY83bgtni3WMnv2HPT0MssnyUSOL3xbRlkNvCPjUQ6v9wB7sxj53ESUXiWSeRHeZ-mC_/pub?gid=861830367&single=true&output=csv";
+  const indirizzoSedi = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSXo9jxVKDPpY83bgtni3WMnv2HPT0MssnyUSOL3xbRlkNvCPjUQ6v9wB7sxj53ESUXiWSeRHeZ-mC_/pub?gid=602633517&single=true&output=csv";
+
+  async function leggiCSV(indirizzo) {
+    const risposta = await fetch(indirizzo);
+    if (!risposta.ok) {
+      throw new Error("Non è stato possibile leggere un foglio CSV.");
+    }
+
+    const testo = await risposta.text();
+    const risultato = Papa.parse(testo, {
+      header: true,
+      skipEmptyLines: true
+    });
+
+    if (risultato.errors.length > 0) {
+      throw new Error("Il formato di un CSV non è valido.");
+    }
+
+    return risultato.data;
+  }
+
   async function caricaProgramma() {
     try {
-      const [rispostaEventi, rispostaSedi] = await Promise.all([
-        fetch("dati/eventi.json"),
-        fetch("dati/sedi.json")
-      ]);
-
-      if (!rispostaEventi.ok || !rispostaSedi.ok) {
-        throw new Error("Non è stato possibile leggere i file dei dati.");
-      }
-
       const [eventi, sedi] = await Promise.all([
-        rispostaEventi.json(),
-        rispostaSedi.json()
+        leggiCSV(indirizzoEventi),
+        leggiCSV(indirizzoSedi)
       ]);
-
-      if (!Array.isArray(eventi) || !Array.isArray(sedi)) {
-        throw new Error("Il formato dei file dei dati non è valido.");
-      }
 
       messaggio.textContent = "";
 
@@ -114,7 +124,7 @@
         contenitore.append(scheda);
       });
     } catch (errore) {
-      messaggio.textContent = "Non è stato possibile caricare il programma. Controlla i file dei dati e riprova.";
+      messaggio.textContent = "Non è stato possibile caricare il programma. Controlla i dati pubblicati e riprova.";
       console.error(errore);
     }
   }
