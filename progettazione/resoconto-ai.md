@@ -15,3 +15,11 @@
 - Ho controllato il caricamento degli eventi, il messaggio per la lista vuota, l’errore quando un file non è disponibile e il testo «Sede da definire» per un `sede_id` non valido. Ho anche verificato che cambiando il nome di una sede in `sedi.json` si aggiornino le schede dei relativi eventi.
 - Ho completato e controllato `dati/SCHEMA.md`, con i campi e le chiavi delle entità, la relazione uno-a-molti, le quantità dei dati, le modalità di aggiornamento e il diagramma Mermaid.
 - Ho verificato il sito con Live Preview: i file JSON vengono caricati tramite un server locale; la mappa può avere problemi in quell’ambiente, come indicato dal docente. Galleria e resto del sito funzionano.
+
+## Sessione 3
+
+- Ho convertito i dati di `eventi.json` e `sedi.json` in `eventi.csv` e `sedi.csv`, mantenendo sei eventi e tre sedi.
+- Ho importato i CSV in un foglio Google nelle schede `eventi` e `sedi` e le ho pubblicate sul web in formato CSV.
+- Ho modificato `programma.html` per leggere i CSV pubblicati con Papa Parse, invece dei file JSON.
+- Ho verificato che il Programma mostri gli eventi e le sedi, che gli aggiornamenti del foglio si riflettano sul sito, che un `sede_id` non valido mostri “Sede da definire”, che l’assenza di eventi e un indirizzo CSV errato producano i messaggi previsti.
+- Ho aggiornato `dati/SCHEMA.md` per descrivere il foglio pubblicato come fonte dei dati.
