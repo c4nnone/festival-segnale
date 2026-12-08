@@ -23,3 +23,7 @@
 - Ho modificato `programma.html` per leggere i CSV pubblicati con Papa Parse, invece dei file JSON.
 - Ho verificato che il Programma mostri gli eventi e le sedi, che gli aggiornamenti del foglio si riflettano sul sito, che un `sede_id` non valido mostri “Sede da definire”, che l’assenza di eventi e un indirizzo CSV errato producano i messaggi previsti.
 - Ho aggiornato `dati/SCHEMA.md` per descrivere il foglio pubblicato come fonte dei dati.
+
+## Sessione 4
+
+Ho completato la configurazione del database Supabase con le tabelle sedi ed eventi, collegate tramite la chiave esterna eventi.sede_id → sedi.id. Ho configurato l’accesso in sola lettura e inserito nel Programma l’URL del progetto e la publishable key. Ho verificato che Programma e Info e luoghi mostrino correttamente i dati. Infine, ho aggiornato questa scheda per documentare le tabelle, i campi e i tipi dei dati.
