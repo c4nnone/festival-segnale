@@ -42,6 +42,10 @@
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script>
+  const supabaseUrl = "https://dhdxqgxgljskfcflzzta.supabase.co/rest/v1/";
+  const supabaseKey = "sb_publishable_1V7Wv2jYFb1EwPm1ARH-bQ_9DlQIcaQ";
+  const db = window.supabase.createClient(supabaseUrl, supabaseKey);
+
   const contenitore = document.getElementById("event-grid");
   const messaggio = document.getElementById("messaggio-eventi");
 
